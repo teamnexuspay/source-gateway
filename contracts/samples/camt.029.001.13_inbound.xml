@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.029.001.13">
+  <RsltnOfInvstgtn>
+    <Assgnmt>
+      <Id>20261128NXCA29100000001DIPSSGSGXXXX</Id>
+      <Assgnr>
+        <Agt>
+          <FinInstnId>
+            <BICFI>DIPSSGSGXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgnr>
+      <Assgne>
+        <Agt>
+          <FinInstnId>
+            <BICFI>NXGWSGSGXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgne>
+      <CreDtTm>2026-11-28T09:30:00.123Z</CreDtTm>
+    </Assgnmt>
+    <Sts>
+      <Conf>CNCL</Conf>
+    </Sts>
+    <CxlDtls>
+      <TxInfAndSts>
+        <OrgnlUETR>3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c</OrgnlUETR>
+      </TxInfAndSts>
+    </CxlDtls>
+  </RsltnOfInvstgtn>
+</Document>

@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+    paths:
+      - 'chaincode/**'
+      - 'cmd/**'
+      - 'config/**'
+      - 'configtx/**'
+      - 'collections/**'
+      - 'contracts/**'
+      - 'integration/**'
+      - 'internal/**'
+      - 'organizations/**'
+      - 'scripts/**'
+      - 'seed/**'
+      - '.github/workflows/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Dockerfile'
+      - 'Makefile'
+      - 'buildspec.yml'
+      - 'compose.yaml'
+      - 'k8s/**'
+  push:
+    branches: [main, release/trunk]
+    paths:
+      - 'chaincode/**'
+      - 'cmd/**'
+      - 'config/**'
+      - 'configtx/**'
+      - 'collections/**'
+      - 'contracts/**'
+      - 'integration/**'
+      - 'internal/**'
+      - 'organizations/**'
+      - 'scripts/**'
+      - 'seed/**'
+      - '.github/workflows/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Dockerfile'
+      - 'Makefile'
+      - 'buildspec.yml'
+      - 'compose.yaml'
+      - 'k8s/**'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+          cache: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: go vet ./...
+      - run: go test ./...
+        env:
+          YUGABYTE_TEST_ENABLED: "1"
+      - run: mkdir -p build && CGO_ENABLED=0 go build -trimpath -o build/nexuspay-platform ./cmd/platform-ops
+      - run: docker build --target operations -t nexuspay-platform:ci .
+      - run: python -m pip install lxml && python contracts/tools/validate.py
+      - name: Smoke test plain HTTP listener
+        env:
+          NEXUSPAY_PROFILE: mock
+          REPORT_LINK_SECRET: ci-smoke-test-secret-not-for-production
+        run: |
+          ./build/nexuspay-platform -config config/gateway-platform.example.json -plain-http > /tmp/platform-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8445/readyz > /tmp/readyz.json; then break; fi
+            sleep 1
+          done
+          grep -q '"status":"ready"' /tmp/readyz.json
+          curl --fail --silent --dump-header /tmp/health-headers http://127.0.0.1:8445/healthz | grep -q '"status":"ok"'
+          grep -qi '^X-Content-Type-Options: nosniff' /tmp/health-headers
+          curl --fail --silent http://127.0.0.1:8445/v1/connectivity/heartbeat | grep -q '"status":"UP"'

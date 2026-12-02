@@ -1,0 +1,22 @@
+version: 0.2
+
+env:
+  variables:
+    AWS_DEFAULT_REGION: ap-southeast-2
+    IMAGE_REPO_URI: 135002446852.dkr.ecr.ap-southeast-2.amazonaws.com/nexuspay/nexuspay-platform
+
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin 135002446852.dkr.ecr.ap-southeast-2.amazonaws.com
+  build:
+    commands:
+      - set -eu; IMAGE_URI="$IMAGE_REPO_URI:$(printf '%s' "$CODEBUILD_RESOLVED_SOURCE_VERSION" | cut -c 1-7)"; docker build --target operations --tag "$IMAGE_URI" .
+  post_build:
+    commands:
+      - set -eu; IMAGE_URI="$IMAGE_REPO_URI:$(printf '%s' "$CODEBUILD_RESOLVED_SOURCE_VERSION" | cut -c 1-7)"; docker push "$IMAGE_URI"; printf '[{"name":"nexuspay-platform","imageUri":"%s"}]' "$IMAGE_URI" > imagedefinitions.json; sed -i "s|PLATFORM_IMAGE|$IMAGE_URI|g" k8s/nexuspay-platform/deployment.yaml
+
+artifacts:
+  files:
+    - imagedefinitions.json
+    - k8s/**/*

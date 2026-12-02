@@ -1,0 +1,111 @@
+name: Security
+
+on:
+  pull_request:
+    paths:
+      - 'chaincode/**'
+      - 'cmd/**'
+      - 'config/**'
+      - 'configtx/**'
+      - 'collections/**'
+      - 'contracts/**'
+      - 'integration/**'
+      - 'internal/**'
+      - 'organizations/**'
+      - 'scripts/**'
+      - 'seed/**'
+      - '.github/workflows/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Dockerfile'
+      - 'buildspec.yml'
+      - 'k8s/**'
+  push:
+    branches: [main, release/trunk]
+    paths:
+      - 'chaincode/**'
+      - 'cmd/**'
+      - 'config/**'
+      - 'configtx/**'
+      - 'collections/**'
+      - 'contracts/**'
+      - 'integration/**'
+      - 'internal/**'
+      - 'organizations/**'
+      - 'scripts/**'
+      - 'seed/**'
+      - '.github/workflows/**'
+      - 'go.mod'
+      - 'go.sum'
+      - 'Dockerfile'
+      - 'buildspec.yml'
+      - 'k8s/**'
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  codeql:
+    name: CodeQL
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [go, python]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+      - uses: github/codeql-action/autobuild@v3
+      - uses: github/codeql-action/analyze@v3
+
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+
+  govulncheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+          cache: true
+      - uses: golang/govulncheck-action@v1
+        with:
+          go-version-input: '1.26.11'
+
+  zap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+          cache: true
+      - run: mkdir -p build && CGO_ENABLED=0 go build -trimpath -o build/nexuspay-platform ./cmd/platform-ops
+      - name: Start smoke listener
+        env:
+          NEXUSPAY_PROFILE: mock
+          REPORT_LINK_SECRET: ci-zap-secret-not-for-production
+        run: |
+          ./build/nexuspay-platform -config config/gateway-platform.example.json -plain-http > /tmp/platform-zap.log 2>&1 &
+          echo $! > /tmp/platform-zap.pid
+          for attempt in $(seq 1 30); do
+            curl --fail --silent http://127.0.0.1:8445/readyz && exit 0
+            sleep 1
+          done
+          exit 1
+      - uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'http://127.0.0.1:8445/healthz'
+          fail_action: true
+          allow_issue_writing: false
+          cmd_options: '-j -m 2 -I'
+      - if: always()
+        run: kill "$(cat /tmp/platform-zap.pid)" 2>/dev/null || true

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Nexus Usage Guideline (restrictive schema) — admi.004 SystemEventNotification
+
+Restrictive Nexus profile of admi.004.001.02, Nexus -> IPSO: downtime broadcast to every Direct
+Participant IPS, built from the CAP availability event. Single structure.
+
+Approach: ISO base type library retained; tightened copies carry a "__N" suffix and new
+constrained simpleTypes a "Nexus_" prefix; same targetNamespace as the base message.
+CPMI character-set rules apply to EvtDesc.
+A field is permitted only if the outbound specification allows it and Nexus can produce it.
+
+Group: Nexus
+Collection: admi.004_Nexus
+Usage Guideline: 2026-10-04-Nexus-Message-Specifications.xlsx
+Base Message: admi.004.001.02
+Variants: Downtime broadcast, Nexus -> IPSO
+Date of publication: 2026-10-12
+
+Nexus generator obligations (not expressible in XSD; noted inline as xs:annotation):
+ - EvtCd mapped from the CAP event.
+ - EvtParam: EXPECTED_DURATION once for PNDN / SNDN / PDDN / SDDN; DESTINATION_IMPACTED once for
+   PDDN / SDDN / UDDN / EDDN / CDDN; no parameter repeated.
+ - EXPECTED_DURATION value = PT[0-9]+H (integer hours).
+ - EvtTm in UTC with milliseconds and Z.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<xs:schema xmlns="urn:iso:std:iso:20022:tech:xsd:admi.004.001.02" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:iso:std:iso:20022:tech:xsd:admi.004.001.02">
+    <xs:element name="Document" type="Document"/>
+    <!-- ===================== Base ISO 20022 leaf simpleTypes (still referenced) ===================== -->
+    <xs:simpleType name="Max4AlphaNumericText">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-zA-Z0-9]{1,4}"/>
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Max35Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- ===================== Nexus constrained simpleTypes ===================== -->
+    <xs:simpleType name="Nexus_OutboundEventCode">
+        <xs:annotation><xs:documentation>Nexus outbound downtime event codes (closed proprietary set, spec row 3; decision 2026-10-13): Nexus-system family PNDN, SNDN, UNDN, ENDN, CNDN; destination family PDDN, SDDN, UDDN, EDDN, CDDN. Mapping from the CAP event (FR-DTM-002 Step 2) is a Nexus generator obligation; CNDN / CDDN have no mapping row.</xs:documentation></xs:annotation>
+        <xs:restriction base="Max4AlphaNumericText">
+            <xs:enumeration value="PNDN"/>
+            <xs:enumeration value="SNDN"/>
+            <xs:enumeration value="UNDN"/>
+            <xs:enumeration value="ENDN"/>
+            <xs:enumeration value="CNDN"/>
+            <xs:enumeration value="PDDN"/>
+            <xs:enumeration value="SDDN"/>
+            <xs:enumeration value="UDDN"/>
+            <xs:enumeration value="EDDN"/>
+            <xs:enumeration value="CDDN"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_EventParameter">
+        <xs:annotation><xs:documentation>User decision 2026-10-13: XSD checks EXPECTED_DURATION with nonempty ASCII lexical characters, or DESTINATION_IMPACTED with two upper-case letters; Max35Text applies to the complete parameter. Nexus generator code must full-match EXPECTED_DURATION=PT[0-9]+H: integer hours only, no other units, fractions or signs; no rounding. The hours grammar is XSD-expressible but deliberately delegated to code. Per-event parameters and no repeated key remain generator obligations. Production implementation is unverified. DESTINATION_IMPACTED retains its existing regional-code policy, including EU.</xs:documentation></xs:annotation>
+        <xs:restriction base="Max35Text">
+            <xs:pattern value="EXPECTED_DURATION=[A-Za-z0-9.,+-]+|DESTINATION_IMPACTED=[A-Z]{2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDateTime">
+        <xs:annotation><xs:documentation>ISODateTime constrained to UTC: trailing Z or no timezone offset only; numeric offsets rejected; fractional seconds optional (1-3 digits; TS-01). Values without Z represent UTC under the Nexus contract. EvtTm: Nexus generator obligation - window start / actual start / actual end per FR-DTM-002 Step 2, millisecond precision with Z (Messages 5.3.7).</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CPMILatinText">
+        <xs:annotation><xs:documentation>CPMI Latin character set (Type B, Rule 1): A-Z a-z 0-9 space and / - ? : ( ) . , ' + ! # &amp; % * = ^ _ ` { | } ~ " ; @ [ \ ] $ &gt; &lt;.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 /?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_Max1000Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="1000"/></xs:restriction></xs:simpleType>
+    <!-- ===================== Nexus message structure ===================== -->
+    <!-- Event: EvtCd closed to the ten outbound Nexus codes; EvtParam restricted to EXPECTED_DURATION /
+         DESTINATION_IMPACTED ([0..*] kept); EvtDesc CPMI Latin text; EvtTm Nexus-mandatory (base [0..1]) and UTC. -->
+    <xs:complexType name="Event2__2">
+        <xs:sequence>
+            <xs:element name="EvtCd" type="Nexus_OutboundEventCode"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="EvtParam" type="Nexus_EventParameter"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="EvtDesc" type="Nexus_Max1000Text_CPMI"/>
+            <xs:element name="EvtTm" type="Nexus_UTCDateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="SystemEventNotificationV02">
+        <xs:sequence>
+            <xs:element name="EvtInf" type="Event2__2"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Document">
+        <xs:sequence>
+            <xs:element name="SysEvtNtfctn" type="SystemEventNotificationV02"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

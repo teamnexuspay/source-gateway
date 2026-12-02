@@ -1,0 +1,12 @@
+services:
+  yugabyte:
+    # Optional for demo-like local development. The local and mock profiles do not need a database.
+    image: yugabytedb/yugabyte:2025.2.9.1-b3
+    command: ["bin/yugabyted", "start", "--daemon=false", "--ui=false", "--listen=0.0.0.0"]
+    ports:
+      - "5433:5433"
+    healthcheck:
+      test: ["CMD-SHELL", "ysqlsh -h localhost -p 5433 -U yugabyte -c 'select 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12

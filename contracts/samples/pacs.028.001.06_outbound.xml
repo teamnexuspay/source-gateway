@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.028.001.06">
+  <FIToFIPmtStsReq>
+    <GrpHdr>
+      <MsgId>20261128NXPS28100000001NXGWSGSGXXXX</MsgId>
+      <CreDtTm>2026-11-28T09:30:00.123Z</CreDtTm>
+    </GrpHdr>
+    <TxInf>
+      <OrgnlEndToEndId>E2E-20261128-0001</OrgnlEndToEndId>
+      <OrgnlUETR>3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c</OrgnlUETR>
+    </TxInf>
+  </FIToFIPmtStsReq>
+</Document>
