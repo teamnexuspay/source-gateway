@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:acmt.024.001.04">
+  <IdVrfctnRpt>
+    <Assgnmt>
+      <MsgId>20261128NXAC24100000001NXGWSGSGXXXX</MsgId>
+      <CreDtTm>2026-11-28T09:30:00.123Z</CreDtTm>
+      <Assgnr>
+        <Agt>
+          <FinInstnId>
+            <BICFI>NXGWSGSGXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgnr>
+      <Assgne>
+        <Agt>
+          <FinInstnId>
+            <BICFI>SRCPDEFFXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgne>
+    </Assgnmt>
+    <Rpt>
+      <OrgnlId>20261128SIPSDEFFXXXSRCPDEFFXXX00001</OrgnlId>
+      <Vrfctn>true</Vrfctn>
+      <UpdtdPtyAndAcctId>
+        <Pty>
+          <Nm>Tan W*** L***</Nm>
+        </Pty>
+        <Acct>
+          <Id Foo="EUR">
+            <Othr>
+              <Id>1234567890</Id>
+            </Othr>
+          </Id>
+        </Acct>
+        <Agt>
+          <FinInstnId>
+            <BICFI>DSTPSGSGXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </UpdtdPtyAndAcctId>
+    </Rpt>
+  </IdVrfctnRpt>
+</Document>

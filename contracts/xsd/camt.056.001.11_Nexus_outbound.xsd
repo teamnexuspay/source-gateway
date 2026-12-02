@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Nexus Usage Guideline (restrictive schema) — camt.056 FIToFIPaymentCancellationRequest
+
+Restrictive Nexus profile of camt.056.001.11, Nexus -> IPSO (Leg C1): cancellation request on
+TNHP expiry for a HIGH-priority payment. Single variant.
+
+Approach: ISO base type library retained; tightened copies carry a "__N" suffix and new
+constrained simpleTypes a "Nexus_" prefix; same targetNamespace as the base message.
+Code-vs-Proprietary (Cd only) and CPMI character-set rules apply to every applicable field.
+A field is permitted only if the outbound specification allows it and Nexus can produce it.
+
+Group: Nexus
+Collection: camt.056_Nexus
+Usage Guideline: 2026-10-04-Nexus-Message-Specifications.xlsx
+Base Message: camt.056.001.11
+Variants: Nexus-initiated payment cancellation request, Nexus -> IPSO (Leg C1)
+Date of publication: 2026-10-12
+
+Nexus generator obligations (not expressible in XSD; noted inline as xs:annotation):
+ - Assgnmt/Id new, unique, dated today (UTC), Nexus sender identifier; reused on retries.
+ - Assgnmt/CreDtTm in UTC; reused on retries.
+ - Assgnr/Agt = Nexus Gateway BIC; Assgne/Agt = Destination IPS.
+ - Original-payment fields copied from the Leg 2 pacs.008.
+ - CxlRsnInf/Rsn/Cd = configured cancellation reason (default DS24).
+ - ISO External Code Set membership.
+ - One camt.056 per UETR.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<xs:schema xmlns="urn:iso:std:iso:20022:tech:xsd:camt.056.001.11" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:iso:std:iso:20022:tech:xsd:camt.056.001.11">
+    <xs:element name="Document" type="Document"/>
+    <!-- ===================== Base ISO 20022 leaf simpleTypes ===================== -->
+    <xs:simpleType name="ActiveOrHistoricCurrencyAndAmount_SimpleType">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="5"/>
+            <xs:totalDigits value="18"/>
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ActiveOrHistoricCurrencyCode">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3,3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="BICFIDec2014Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalCancellationReason1Code">
+        <xs:annotation><xs:documentation>Cancellation reason (Table 1 #6): Nexus generator obligation - the configured reason for the TNHP-expiry scenario (default DS24), a member of the ISO External Code Set (decision 2026-10-13: length only in the schema).</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalClearingSystemIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="LEIIdentifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{18,18}[0-9]{2,2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Max35Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="UUIDv4Identifier">
+        <xs:annotation><xs:documentation>Base UUIDv4 pattern, unchanged. OrgnlUETR is copied from the journaled Leg 2 pacs.008 PmtId/UETR (Table 1 #12), the correlation key for the Leg C2 camt.029.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- Base complex types still referenced -->
+    <xs:complexType name="Document">
+        <xs:sequence>
+            <xs:element name="FIToFIPmtCxlReq" type="FIToFIPaymentCancellationRequestV11"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ActiveOrHistoricCurrencyAndAmount">
+        <xs:simpleContent>
+            <xs:extension base="ActiveOrHistoricCurrencyAndAmount_SimpleType">
+                <xs:attribute name="Ccy" type="ActiveOrHistoricCurrencyCode" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    <!-- ===================== Nexus constrained simpleTypes ===================== -->
+    <xs:simpleType name="Nexus_Camt056MessageIdentification">
+        <xs:annotation><xs:documentation>Assignment Identification in the Nexus Message ID positional format (35 chars): YYYYMMDD + N + X + CA56 (camt.056) + usage purpose 1 (default) + sequence(8) + sender id(11) + X (spec row 3). Nexus generator obligation (Table 1 #1): new per cancellation case, dated today (UTC), Nexus sender identifier; reused on retries.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="35"/>
+            <xs:pattern value="[0-9]{8}NXCA561[A-Z0-9]{8}[A-Z0-9]{11}X"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_OriginalPacs008MessageIdentification">
+        <xs:annotation><xs:documentation>OrgnlMsgId: copy of the Leg 2 pacs.008 GrpHdr/MsgId (Table 1 #7), which the pacs.008 outbound profile restricts to the Nexus format with PS08 and purpose 1.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}NXPS081[A-Z0-9]{8}[A-Z0-9]{11}X"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_OriginalMessageNameIdentification">
+        <xs:annotation><xs:documentation>Fixed value pacs.008.001.13, the cancelled message type (Table 1 #5).</xs:documentation></xs:annotation>
+        <xs:restriction base="Max35Text">
+            <xs:enumeration value="pacs.008.001.13"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDateTime">
+        <xs:annotation><xs:documentation>ISODateTime constrained to UTC: trailing Z or no timezone offset only; numeric offsets rejected; fractional seconds optional (1-3 digits; TS-01). Values without Z represent UTC under the Nexus contract. CreDtTm: Table 1 #2 (current UTC timestamp); OrgnlCreDtTm: copied from the Leg 2 pacs.008 GrpHdr/CreDtTm (Table 1 #8), which carries this restriction.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDate">
+        <xs:annotation><xs:documentation>ISODate in UTC: YYYY-MM-DD with an optional Z; numeric timezone offsets rejected (copied from the Leg 2 pacs.008 IntrBkSttlmDt, Table 1 #15, which carries this restriction).</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:date">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CPMILatinId">
+        <xs:annotation><xs:documentation>CPMI Latin character set (Type A, Rules 1+2+3): A-Z a-z 0-9 space and / - ? : ( ) . , ' + ! # &amp; % * = ^ _ ` { | } ~ " ; @ [ \ ] $ &gt; &lt;; '/' may not start or end the value and '//' is not allowed.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 ?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+(/[A-Za-z0-9 ?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+)*"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_Max35Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="35"/></xs:restriction></xs:simpleType>
+    <!-- ===================== Nexus Cd-only scheme choices ===================== -->
+    <xs:complexType name="ClearingSystemIdentification2Choice__1">
+        <xs:annotation><xs:documentation>Clearing system identification: Cd only (Prtry rejected; cross-message Code-vs-Proprietary rule). ExternalClearingSystemIdentification1Code membership is a generator obligation.</xs:documentation></xs:annotation>
+        <xs:sequence><xs:element name="Cd" type="ExternalClearingSystemIdentification1Code"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CancellationReason33Choice__1">
+        <xs:annotation><xs:documentation>Cancellation reason: Cd mandatory, Prtry Not Used (spec rows 90-91).</xs:documentation></xs:annotation>
+        <xs:sequence><xs:element name="Cd" type="ExternalCancellationReason1Code"/></xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus agents ===================== -->
+    <xs:complexType name="ClearingSystemMemberIdentification2__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="ClrSysId" type="ClearingSystemIdentification2Choice__1"/>
+            <xs:element name="MmbId" type="Nexus_Max35Id_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="FinancialInstitutionIdentification23__1">
+        <xs:annotation><xs:documentation>Exactly one of BICFI, ClrSysMmbId or LEI (decision 2026-10-13, as pacs.008 outbound D3). Nm, PstlAdr and Othr Not Used (spec rows 15-33, 46-64). Nexus generator obligation (Table 1 #3 / #4): Assigner = Nexus Gateway BIC, Assignee = Destination IPS identity from the Registry.</xs:documentation></xs:annotation>
+        <xs:choice>
+            <xs:element name="BICFI" type="BICFIDec2014Identifier"/>
+            <xs:element name="ClrSysMmbId" type="ClearingSystemMemberIdentification2__1"/>
+            <xs:element name="LEI" type="LEIIdentifier"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="BranchAndFinancialInstitutionIdentification8__1">
+        <xs:annotation><xs:documentation>Assigner (Nexus Gateway) and Assignee (Destination IPS) agent. BrnchId Not Used (spec rows 34, 65).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="FinInstnId" type="FinancialInstitutionIdentification23__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Party50Choice__1">
+        <xs:annotation><xs:documentation>Agent branch mandatory in Nexus (spec rows 6 / 37). The Party branch (spec STATUS O) is not producible: Table 1 #3 / #4 always set an agent (derivation rule).</xs:documentation></xs:annotation>
+        <xs:sequence><xs:element name="Agt" type="BranchAndFinancialInstitutionIdentification8__1"/></xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus message structure ===================== -->
+    <xs:complexType name="CaseAssignment6__2">
+        <xs:annotation><xs:documentation>Assignment set by Nexus for Leg C1 (Table 1 #1-#4); Id and CreDtTm reused on retries (Scenario 4).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="Id" type="Nexus_Camt056MessageIdentification"/>
+            <xs:element name="Assgnr" type="Party50Choice__1"/>
+            <xs:element name="Assgne" type="Party50Choice__1"/>
+            <xs:element name="CreDtTm" type="Nexus_UTCDateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="OriginalGroupInformation29__3">
+        <xs:annotation><xs:documentation>Filled by Nexus (spec rows 74-77): OrgnlMsgId and OrgnlCreDtTm copied from the Leg 2 pacs.008 group header (Table 1 #7 / #8); OrgnlMsgNmId fixed (Table 1 #5).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="OrgnlMsgId" type="Nexus_OriginalPacs008MessageIdentification"/>
+            <xs:element name="OrgnlMsgNmId" type="Nexus_OriginalMessageNameIdentification"/>
+            <xs:element name="OrgnlCreDtTm" type="Nexus_UTCDateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PaymentCancellationReason6__1">
+        <xs:annotation><xs:documentation>Exactly one cancellation reason (spec row 87). Orgtr and AddtlInf Not Used (spec rows 88, 92); Rsn mandatory (spec row 89).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="Rsn" type="CancellationReason33Choice__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PaymentTransaction155__1">
+        <xs:annotation><xs:documentation>Original-payment fields copied from the journaled Leg 2 pacs.008 (Table 1 #7-#15): OrgnlEndToEndId, OrgnlUETR, OrgnlIntrBkSttlmAmt and OrgnlIntrBkSttlmDt mandatory; OrgnlInstrId, OrgnlTxId and OrgnlClrSysRef only when Leg 2 had them. Not Used: CxlId, Case, transaction-level Assgnr / Assgne, OrgnlTxRef, SplmtryData.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="OrgnlGrpInf" type="OriginalGroupInformation29__3"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="OrgnlInstrId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="OrgnlEndToEndId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="OrgnlTxId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="OrgnlUETR" type="UUIDv4Identifier"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="OrgnlClrSysRef" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="OrgnlIntrBkSttlmAmt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element name="OrgnlIntrBkSttlmDt" type="Nexus_UTCDate"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="CxlRsnInf" type="PaymentCancellationReason6__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="UnderlyingTransaction34__1">
+        <xs:annotation><xs:documentation>Exactly one TxInf (spec row 71 'Limited to 1 in Nexus'). OrgnlGrpInfAndCxl Not Used.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="TxInf" type="PaymentTransaction155__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="FIToFIPaymentCancellationRequestV11">
+        <xs:annotation><xs:documentation>Exactly one Undrlyg (spec row 69; FR-PC-001 single-transaction rule). Case, CtrlData and message-level SplmtryData Not Used.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="Assgnmt" type="CaseAssignment6__2"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="Undrlyg" type="UnderlyingTransaction34__1"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

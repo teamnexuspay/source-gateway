@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.056.001.11">
+  <FIToFIPmtCxlReq>
+    <Assgnmt>
+      <Id>20261128NXCA56100000001NXGWSGSGXXXX</Id>
+      <Assgnr>
+        <Agt>
+          <FinInstnId>
+            </FinInstnId>
+        </Agt>
+      </Assgnr>
+      <Assgne>
+        <Agt>
+          <FinInstnId>
+            <BICFI>DIPSSGSGXXX</BICFI>
+          </FinInstnId>
+        </Agt>
+      </Assgne>
+      <CreDtTm>2026-11-28T09:30:00.123Z</CreDtTm>
+    </Assgnmt>
+    <Undrlyg>
+      <TxInf>
+        <OrgnlGrpInf>
+          <OrgnlMsgId>20261128NXPS08100000001NXGWSGSGXXXX</OrgnlMsgId>
+          <OrgnlMsgNmId>pacs.008.001.13</OrgnlMsgNmId>
+          <OrgnlCreDtTm>2026-11-28T09:30:00.123Z</OrgnlCreDtTm>
+        </OrgnlGrpInf>
+        <OrgnlEndToEndId>E2E-20261128-0001</OrgnlEndToEndId>
+        <OrgnlUETR>3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c</OrgnlUETR>
+        <OrgnlIntrBkSttlmAmt Ccy="SGD">135.67</OrgnlIntrBkSttlmAmt>
+        <OrgnlIntrBkSttlmDt>2026-11-28</OrgnlIntrBkSttlmDt>
+        <CxlRsnInf>
+          <Rsn>
+            <Cd>DS24</Cd>
+          </Rsn>
+        </CxlRsnInf>
+      </TxInf>
+    </Undrlyg>
+  </FIToFIPmtCxlReq>
+</Document>

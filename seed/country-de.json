@@ -1,0 +1,14 @@
+{
+  "countryCode": "DE",
+  "name": "Germany",
+  "currencies": ["EUR"],
+  "ipsMsp": "SourceIPSMSP",
+  "ipsAgent": {"bic": "SIPSDEFFXXX"},
+  "clearingSystem": "TIP",
+  "gatewayId": "NXGWDEFFXXX",
+  "maxAmount": {"EUR": "100000"},
+  "highPriority": true,
+  "highPriorityTimeoutSeconds": 60,
+  "normalPriorityTimeoutSeconds": 60,
+  "destinationFees": {"EUR": {"countryCode": "DE", "currency": "EUR", "nominalFee": "0.50"}}
+}

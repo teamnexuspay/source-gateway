@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:admi.002.001.01">
+  <admi.002.001.01>
+    <RltdRef>
+      <Ref>20261128NXPS08100000001NXGWSGSGXXXX</Ref>
+    </RltdRef>
+    <Rsn>
+      <RjctgPtyRsn>FF02</RjctgPtyRsn>
+      <RjctnDtTm>2026-11-28T09:30:00.123Z</RjctnDtTm>
+      <Foo/><RsnDesc>Format: /Document/FIToFICstmrCdtTrf/CdtTrfTxInf/Cdtr/Nm - value exceeds 140 characters</RsnDesc>
+    </Rsn>
+  </admi.002.001.01>
+</Document>

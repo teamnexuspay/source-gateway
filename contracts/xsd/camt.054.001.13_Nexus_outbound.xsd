@@ -1,0 +1,1036 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xs:schema xmlns="urn:iso:std:iso:20022:tech:xsd:camt.054.001.13" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:iso:std:iso:20022:tech:xsd:camt.054.001.13">
+    <xs:annotation><xs:documentation>Nexus camt.054 outbound profile aligned to 2026-10-21-Nexus-Message-Specifications-final.xlsx. Rows marked N are excluded even if a retained multiplicity or explanatory cell describes their former ISO definition. Debtor and creditor account identification is retained; account names, account proxies, remittance information and related dates are excluded. IntrmyAgt1 is optional; its children are required as defined when it is present. When populating InstrPrty from an original pacs.008 that omits it, the producing application supplies NORM. Charge-agent names are taken from the matching debtor/creditor agent when available. XSD 1.0 enforces XML structure and datatype restrictions. Amount provenance, cross-field equality, fee ownership and other business rules remain application validations.</xs:documentation></xs:annotation><xs:element name="Document" type="Document"/>
+    <xs:simpleType name="ActiveOrHistoricCurrencyAndAmount_SimpleType">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="5"/>
+            <xs:totalDigits value="18"/>
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="ActiveOrHistoricCurrencyAndAmount">
+        <xs:simpleContent>
+            <xs:extension base="ActiveOrHistoricCurrencyAndAmount_SimpleType">
+                <xs:attribute name="Ccy" type="ActiveOrHistoricCurrencyCode" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:simpleType name="ActiveOrHistoricCurrencyCode">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3,3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="AddressType2Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="ADDR"/>
+            <xs:enumeration value="PBOX"/>
+            <xs:enumeration value="HOME"/>
+            <xs:enumeration value="BIZZ"/>
+            <xs:enumeration value="MLTO"/>
+            <xs:enumeration value="DLVY"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="AnyBICDec2014Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="BICFIDec2014Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="BaseOneRate">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="10"/>
+            <xs:totalDigits value="11"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CopyDuplicate1Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CODU"/>
+            <xs:enumeration value="COPY"/>
+            <xs:enumeration value="DUPL"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CountryCode">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CreditDebitCode">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="CRDT"/>
+            <xs:enumeration value="DBIT"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DecimalNumber">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="17"/>
+            <xs:totalDigits value="18"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Exact4AlphaNumericText">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-zA-Z0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalBankTransactionDomain1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalBankTransactionFamily1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalBankTransactionSubFamily1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalCategoryPurpose1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalClearingSystemIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalCreditorReferenceType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalDateType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalDocumentAmountType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalDocumentLineType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalDocumentType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalEntryStatus1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalGarnishmentType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalLocalInstrument1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalOrganisationIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalPersonIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalPurpose1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalServiceLevel1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ISODate">
+        <xs:restriction base="xs:date"/>
+    </xs:simpleType>
+    <xs:simpleType name="ISOYear">
+        <xs:restriction base="xs:gYear"/>
+    </xs:simpleType>
+    <xs:simpleType name="LEIIdentifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{18,18}[0-9]{2,2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Max15NumericText">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{1,15}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Max35Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NamePrefix2Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DOCT"/>
+            <xs:enumeration value="MADM"/>
+            <xs:enumeration value="MISS"/>
+            <xs:enumeration value="MIST"/>
+            <xs:enumeration value="MIKS"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NonNegativeDecimalNumber">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="17"/>
+            <xs:totalDigits value="18"/>
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Number">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="0"/>
+            <xs:totalDigits value="18"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PercentageRate">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="10"/>
+            <xs:totalDigits value="11"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PhoneNumber">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+[0-9]{1,3}-[0-9()+\-]{1,30}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PositiveNumber">
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="0"/>
+            <xs:totalDigits value="18"/>
+            <xs:minInclusive value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PreferredContactMethod2Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="MAIL"/>
+            <xs:enumeration value="FAXX"/>
+            <xs:enumeration value="LETT"/>
+            <xs:enumeration value="CELL"/>
+            <xs:enumeration value="ONLI"/>
+            <xs:enumeration value="PHON"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Priority2Code">
+        <xs:annotation><xs:documentation>Allowed values: HIGH, NORM.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="HIGH"/>
+            <xs:enumeration value="NORM"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TaxRecordPeriod1Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="MM01"/>
+            <xs:enumeration value="MM02"/>
+            <xs:enumeration value="MM03"/>
+            <xs:enumeration value="MM04"/>
+            <xs:enumeration value="MM05"/>
+            <xs:enumeration value="MM06"/>
+            <xs:enumeration value="MM07"/>
+            <xs:enumeration value="MM08"/>
+            <xs:enumeration value="MM09"/>
+            <xs:enumeration value="MM10"/>
+            <xs:enumeration value="MM11"/>
+            <xs:enumeration value="MM12"/>
+            <xs:enumeration value="QTR1"/>
+            <xs:enumeration value="QTR2"/>
+            <xs:enumeration value="QTR3"/>
+            <xs:enumeration value="QTR4"/>
+            <xs:enumeration value="HLF1"/>
+            <xs:enumeration value="HLF2"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TrueFalseIndicator">
+        <xs:restriction base="xs:boolean"/>
+    </xs:simpleType>
+    <xs:simpleType name="UUIDv4Identifier">
+        <xs:annotation><xs:documentation>UUID version 4 identifier.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="Document">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="BkToCstmrDbtCdtNtfctn" type="BankToCustomerDebitCreditNotificationV13" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AmountAndDirection35">
+        <xs:sequence>
+            <xs:element name="Amt" type="NonNegativeDecimalNumber"/>
+            <xs:element name="CdtDbtInd" type="CreditDebitCode"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DatePeriod2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="FrDt" type="ISODate" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="ToDt" type="ISODate" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="EntryStatus1Choice">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:choice>
+            <xs:element name="Prtry" type="Max35Text" minOccurs="1" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="TaxAmount3">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Rate" type="PercentageRate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxblBaseAmt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TtlAmt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Dtls" type="TaxRecordDetails3"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxPeriod3">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Yr" type="ISOYear"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="TaxRecordPeriod1Code"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="FrToDt" type="DatePeriod2"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxRecordDetails3">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Prd" type="TaxPeriod3"/>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="Nexus_Camt054MessageIdentification">
+        <xs:annotation><xs:documentation>Message identifier in the Nexus positional format.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="35"/>
+            <xs:pattern value="[0-9]{8}NXCA541[A-Z0-9]{8}[A-Z0-9]{11}X"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_OriginalPacs008MessageIdentification">
+        <xs:annotation><xs:documentation>Original pacs.008 message identifier in the Nexus positional format.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}NXPS081[A-Z0-9]{8}[A-Z0-9]{11}X"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDateTime">
+        <xs:annotation><xs:documentation>UTC date-time with optional Z and up to three fractional digits.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDate">
+        <xs:annotation><xs:documentation>UTC date with optional Z.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:date">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CopyDuplicateIndicator">
+        <xs:annotation><xs:documentation>Allowed values: DUPL.</xs:documentation></xs:annotation>
+        <xs:restriction base="CopyDuplicate1Code">
+            <xs:enumeration value="DUPL"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_BankTransactionDomainCode">
+        <xs:annotation><xs:documentation>Allowed values: PMNT.</xs:documentation></xs:annotation>
+        <xs:restriction base="ExternalBankTransactionDomain1Code">
+            <xs:enumeration value="PMNT"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_BankTransactionFamilyCode">
+        <xs:annotation><xs:documentation>Allowed values: IRCT, RRCT.</xs:documentation></xs:annotation>
+        <xs:restriction base="ExternalBankTransactionFamily1Code">
+            <xs:enumeration value="IRCT"/>
+            <xs:enumeration value="RRCT"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_BankTransactionSubFamilyCode">
+        <xs:annotation><xs:documentation>Allowed values: XBCT.</xs:documentation></xs:annotation>
+        <xs:restriction base="ExternalBankTransactionSubFamily1Code">
+            <xs:enumeration value="XBCT"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_LocalInstrumentCode">
+        <xs:annotation><xs:documentation>Allowed values: INST, RTR, POS.</xs:documentation></xs:annotation>
+        <xs:restriction base="ExternalLocalInstrument1Code">
+            <xs:enumeration value="INST"/>
+            <xs:enumeration value="RTR"/>
+            <xs:enumeration value="POS"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CPMILatinText">
+        <xs:annotation><xs:documentation>Text using the CPMI Latin character set.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 /?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CPMILatinId">
+        <xs:annotation><xs:documentation>CPMI Latin identifier; leading, trailing and consecutive slashes are not permitted.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 ?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+(/[A-Za-z0-9 ?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+)*"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_Max4Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="4"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max16Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="16"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max35Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="35"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max70Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="70"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max140Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="140"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max256Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="256"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max2048Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="2048"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max34Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="34"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max35Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="35"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max128Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="128"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max256Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="256"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max140Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="140"/></xs:restriction></xs:simpleType>
+    <xs:complexType name="ServiceLevel8Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalServiceLevel1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="LocalInstrument2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="Nexus_LocalInstrumentCode" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CategoryPurpose1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalCategoryPurpose1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Purpose2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalPurpose1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ClearingSystemIdentification2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalClearingSystemIdentification1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="OrganisationIdentificationSchemeName1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalOrganisationIdentification1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PersonIdentificationSchemeName1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalPersonIdentification1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CreditorReferenceType2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalCreditorReferenceType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateType2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalDateType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentAmountType1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalDocumentAmountType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentLineType1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalDocumentLineType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentType2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalDocumentType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GarnishmentType1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalGarnishmentType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GenericOrganisationIdentification3__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="Nexus_Max256Id_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SchmeNm" type="OrganisationIdentificationSchemeName1Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GenericPersonIdentification2__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="Nexus_Max256Id_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SchmeNm" type="PersonIdentificationSchemeName1Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GenericIdentification30__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="Exact4AlphaNumericText" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Issr" type="Nexus_Max35Text_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SchmeNm" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateAndPlaceOfBirth1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="BirthDt" type="ISODate" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PrvcOfBirth" type="Nexus_Max35Text_CPMI"/>
+            <xs:element name="CityOfBirth" type="Nexus_Max35Text_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="CtryOfBirth" type="CountryCode" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AddressType3Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:choice>
+            <xs:element name="Cd" type="AddressType2Code" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Prtry" type="GenericIdentification30__1" minOccurs="1" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="PostalAddress27__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="AdrTp" type="AddressType3Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CareOf" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dept" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SubDept" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="StrtNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="BldgNb" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="BldgNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Flr" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="UnitNb" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstBx" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Room" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstCd" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TwnNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TwnLctnNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="DstrctNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtrySubDvsn" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Ctry" type="CountryCode"/>
+            <xs:element maxOccurs="7" minOccurs="0" name="AdrLine" type="Nexus_Max70Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="OtherContact1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="ChanlTp" type="Nexus_Max4Text_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Id" type="Nexus_Max128Id_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Contact13__1">
+        <xs:annotation><xs:documentation>Optional contact details.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="NmPrfx" type="NamePrefix2Code"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PhneNb" type="PhoneNumber"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="MobNb" type="PhoneNumber"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="FaxNb" type="PhoneNumber"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="URLAdr" type="Nexus_Max2048Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="EmailAdr" type="Nexus_Max256Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="EmailPurp" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="JobTitl" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Rspnsblty" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dept" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Othr" type="OtherContact1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PrefrdMtd" type="PreferredContactMethod2Code"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="OrganisationIdentification39__2">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="AnyBIC" type="AnyBICDec2014Identifier"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="LEI" type="LEIIdentifier"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Othr" type="GenericOrganisationIdentification3__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PersonIdentification18__2">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="DtAndPlcOfBirth" type="DateAndPlaceOfBirth1__1"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Othr" type="GenericPersonIdentification2__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Party52Choice__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:choice>
+            <xs:element name="OrgId" type="OrganisationIdentification39__2" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="PrvtId" type="PersonIdentification18__2" minOccurs="1" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="PartyIdentification272__2">
+        <xs:annotation><xs:documentation>Optional party name, postal address, identification, residence country and contact details.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstlAdr" type="PostalAddress27__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Id" type="Party52Choice__2"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtryOfRes" type="CountryCode"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtctDtls" type="Contact13__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ClearingSystemMemberIdentification2__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="ClrSysId" type="ClearingSystemIdentification2Choice__1"/>
+            <xs:element name="MmbId" type="Nexus_Max35Id_CPMI" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="FinancialInstitutionIdentification23__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:choice>
+            <xs:element name="BICFI" type="BICFIDec2014Identifier" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="ClrSysMmbId" type="ClearingSystemMemberIdentification2__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="LEI" type="LEIIdentifier" minOccurs="1" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="FinancialInstitutionIdentification23__6">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:choice>
+                <xs:element name="BICFI" type="BICFIDec2014Identifier" minOccurs="1" maxOccurs="1"/>
+                <xs:element name="ClrSysMmbId" type="ClearingSystemMemberIdentification2__1" minOccurs="1" maxOccurs="1"/>
+                <xs:element name="LEI" type="LEIIdentifier" minOccurs="1" maxOccurs="1"/>
+            </xs:choice>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BranchAndFinancialInstitutionIdentification8__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="FinInstnId" type="FinancialInstitutionIdentification23__1" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BranchAndFinancialInstitutionIdentification8__4">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="FinInstnId" type="FinancialInstitutionIdentification23__6" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TransactionAgents6__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="InstgAgt" type="BranchAndFinancialInstitutionIdentification8__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="InstdAgt" type="BranchAndFinancialInstitutionIdentification8__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="DbtrAgt" type="BranchAndFinancialInstitutionIdentification8__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="CdtrAgt" type="BranchAndFinancialInstitutionIdentification8__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="IntrmyAgt1" type="BranchAndFinancialInstitutionIdentification8__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="IntrmyAgt2" type="BranchAndFinancialInstitutionIdentification8__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GenericAccountIdentification1__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="Nexus_Max34Id_CPMI" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AccountIdentification4Choice__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Othr" type="GenericAccountIdentification1__2" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CashAccount43__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="Id" type="AccountIdentification4Choice__2"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentType1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="CdOrPrtry" type="DocumentType2Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateAndType1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Tp" type="DateType2Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Dt" type="ISODate" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentLineType1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="CdOrPrtry" type="DocumentLineType1Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentLineIdentification1__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="DocumentLineType1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nb" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RltdDt" type="ISODate"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentAmount1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Tp" type="DocumentAmountType1Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentAdjustment1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CdtDbtInd" type="CreditDebitCode"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Rsn" type="Nexus_Max4Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="AddtlInf" type="Nexus_Max140Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="RemittanceAmount4__1">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="RmtAmtAndTp" type="DocumentAmount1__1"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="AdjstmntAmtAndRsn" type="DocumentAdjustment1__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DocumentLineInformation2__1">
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="1" name="Id" type="DocumentLineIdentification1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Desc" type="Nexus_Max2048Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Amt" type="RemittanceAmount4__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ReferredDocumentInformation8__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="DocumentType1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nb" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RltdDt" type="DateAndType1__1"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="LineDtls" type="DocumentLineInformation2__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CreditorReferenceType3__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="CdOrPrtry" type="CreditorReferenceType2Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CreditorReferenceInformation3__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="CreditorReferenceType3__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Ref" type="Nexus_Max35Id_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxParty1__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RegnId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxTp" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxAuthorisation1__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Titl" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxParty2__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RegnId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxTp" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Authstn" type="TaxAuthorisation1__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxRecord3__1">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Ctgy" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtgyDtls" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="DbtrSts" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CertId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="FrmsCd" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Prd" type="TaxPeriod3"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxAmt" type="TaxAmount3"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="AddtlInf" type="Nexus_Max140Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TaxData1__1">
+        <xs:annotation><xs:documentation>Tax remittance details.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Cdtr" type="TaxParty1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dbtr" type="TaxParty2__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="UltmtDbtr" type="TaxParty2__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="AdmstnZone" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RefNb" type="Nexus_Max140Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Mtd" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TtlTaxblBaseAmt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TtlTaxAmt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SeqNb" type="Number"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Rcrd" type="TaxRecord3__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GarnishmentType1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="CdOrPrtry" type="GarnishmentType1Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Garnishment4__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Tp" type="GarnishmentType1__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Grnshee" type="PartyIdentification272__2"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="GrnshmtAdmstr" type="PartyIdentification272__2"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RefNb" type="Nexus_Max140Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RmtdAmt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="FmlyMdclInsrncInd" type="TrueFalseIndicator"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="MplyeeTermntnInd" type="TrueFalseIndicator"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="StructuredRemittanceInformation18__1">
+        <xs:annotation><xs:documentation>Structured remittance details with at most three additional information entries.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="RfrdDocInf" type="ReferredDocumentInformation8__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RfrdDocAmt" type="RemittanceAmount4__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CdtrRefInf" type="CreditorReferenceInformation3__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Invcr" type="PartyIdentification272__2"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Invcee" type="PartyIdentification272__2"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TaxRmt" type="TaxData1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="GrnshmtRmt" type="Garnishment4__1"/>
+            <xs:element maxOccurs="3" minOccurs="0" name="AddtlRmtInf" type="Nexus_Max140Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="RemittanceInformation22__3">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Ustrd" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Strd" type="StructuredRemittanceInformation18__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GroupHeader116__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="MsgId" type="Nexus_Camt054MessageIdentification" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="CreDtTm" type="Nexus_UTCDateTime" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateTimePeriod1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="FrDtTm" type="Nexus_UTCDateTime" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="ToDtTm" type="Nexus_UTCDateTime" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="NumberAndSumOfTransactions4__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="NbOfNtries" type="Max15NumericText" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Sum" type="DecimalNumber" minOccurs="1" maxOccurs="1"/>
+            </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="NumberAndSumOfTransactions1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="NbOfNtries" type="Max15NumericText" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Sum" type="DecimalNumber" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TotalTransactions6__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="TtlNtries" type="NumberAndSumOfTransactions4__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="TtlCdtNtries" type="NumberAndSumOfTransactions1__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="TtlDbtNtries" type="NumberAndSumOfTransactions1__1" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateAndDateTime2Choice__3">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="DtTm" type="Nexus_UTCDateTime" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BankTransactionCodeStructure6__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Cd" type="Nexus_BankTransactionFamilyCode" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="SubFmlyCd" type="Nexus_BankTransactionSubFamilyCode" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BankTransactionCodeStructure5__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Cd" type="Nexus_BankTransactionDomainCode" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Fmly" type="BankTransactionCodeStructure6__1" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BankTransactionCodeStructure4__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Domn" type="BankTransactionCodeStructure5__1" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TransactionReferences6__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="MsgId" type="Nexus_OriginalPacs008MessageIdentification"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="InstrId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="EndToEndId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="UETR" type="UUIDv4Identifier"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TxId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="ClrSysRef" type="Nexus_Max35Id_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CurrencyExchange24__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="SrcCcy" type="ActiveOrHistoricCurrencyCode" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TrgtCcy" type="ActiveOrHistoricCurrencyCode"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="UnitCcy" type="ActiveOrHistoricCurrencyCode"/>
+            <xs:element name="XchgRate" type="BaseOneRate" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="CurrencyExchange24__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="SrcCcy" type="ActiveOrHistoricCurrencyCode" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="TrgtCcy" type="ActiveOrHistoricCurrencyCode"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="UnitCcy" type="ActiveOrHistoricCurrencyCode"/>
+            <xs:element name="XchgRate" type="BaseOneRate" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtrctId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="QtnDt" type="Nexus_UTCDateTime"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="XchgRateBase" type="PositiveNumber"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AmountAndCurrencyExchangeDetails5__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CcyXchg" type="CurrencyExchange24__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AmountAndCurrencyExchangeDetails5__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="CcyXchg" type="CurrencyExchange24__2"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AmountAndCurrencyExchangeDetails6__1">
+        <xs:annotation><xs:documentation>Proprietary amount type, amount and optional currency exchange details.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="Tp" type="Nexus_Max35Text_CPMI"/>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CcyXchg" type="CurrencyExchange24__2"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AmountAndCurrencyExchange4__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="InstdAmt" type="AmountAndCurrencyExchangeDetails5__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="TxAmt" type="AmountAndCurrencyExchangeDetails5__2"/>
+            </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ChargesRecord8__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="Agt" type="BranchAndFinancialInstitutionIdentification8__4"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Charges15__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="2" minOccurs="2" name="Rcrd" type="ChargesRecord8__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PaymentTypeInformation27__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="InstrPrty" type="Priority2Code"/>
+            <xs:element maxOccurs="3" minOccurs="0" name="SvcLvl" type="ServiceLevel8Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="LclInstrm" type="LocalInstrument2Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtgyPurp" type="CategoryPurpose1Choice__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateAndDateTime2Choice__2">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:choice>
+            <xs:element name="Dt" type="ISODate" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="DtTm" type="Nexus_UTCDateTime" minOccurs="1" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="ProprietaryDate3__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Tp" type="Nexus_Max35Text_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Dt" type="DateAndDateTime2Choice__2" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="TransactionDates3__1">
+        <xs:annotation><xs:documentation>Optional transaction dates and timestamps.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="AccptncDtTm" type="Nexus_UTCDateTime"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TradActvtyCtrctlSttlmDt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TradDt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="IntrBkSttlmDt" type="Nexus_UTCDate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="StartDt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="EndDt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TxDtTm" type="Nexus_UTCDateTime"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Prtry" type="ProprietaryDate3__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="EntryTransaction15__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="Refs" type="TransactionReferences6__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="AmtDtls" type="AmountAndCurrencyExchange4__1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="Chrgs" type="Charges15__1"/>
+            <xs:element name="RltdPties" type="Nexus_Camt054RelatedParties" minOccurs="1" maxOccurs="1"/><xs:element maxOccurs="1" minOccurs="0" name="RltdAgts" type="TransactionAgents6__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="LclInstrm" type="LocalInstrument2Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PmtTpInf" type="PaymentTypeInformation27__2"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Purp" type="Purpose2Choice__1"/>
+            </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="EntryDetails14__1">
+        <xs:annotation><xs:documentation>Exactly one transaction detail.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="TxDtls" type="EntryTransaction15__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ReportEntry15__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Amt" type="ActiveOrHistoricCurrencyAndAmount" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="CdtDbtInd" type="CreditDebitCode" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Sts" type="EntryStatus1Choice" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="BookgDt" type="DateAndDateTime2Choice__3" minOccurs="0" maxOccurs="1"/>
+            <xs:element name="BkTxCd" type="BankTransactionCodeStructure4__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="NtryDtls" type="EntryDetails14__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AccountNotification24__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="Nexus_Max35Id_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="CreDtTm" type="Nexus_UTCDateTime" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="FrToDt" type="DateTimePeriod1__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CpyDplctInd" type="Nexus_CopyDuplicateIndicator"/>
+            <xs:element name="Acct" type="CashAccount43__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="TxsSummry" type="TotalTransactions6__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Ntry" type="ReportEntry15__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BankToCustomerDebitCreditNotificationV13">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="GrpHdr" type="GroupHeader116__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="1" name="Ntfctn" type="AccountNotification24__1"/>
+        </xs:sequence>
+    </xs:complexType>
+<xs:complexType name="Nexus_Camt054RelatedParties"><xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="DbtrAcct" type="CashAccount40__1" minOccurs="1" maxOccurs="1"/><xs:element name="CdtrAcct" type="CashAccount40__1" minOccurs="1" maxOccurs="1"/></xs:sequence></xs:complexType><xs:complexType name="CashAccount40__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="AccountIdentification4Choice__1" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="CashAccountType2Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Ccy" type="ActiveOrHistoricCurrencyCode"/>
+            </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AccountIdentification4Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:choice>
+            <xs:element name="IBAN" type="IBAN2007Identifier" minOccurs="1" maxOccurs="1"/>
+            <xs:element name="Othr" type="GenericAccountIdentification1__1" minOccurs="1" maxOccurs="1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:simpleType name="IBAN2007Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,2}[0-9]{2,2}[a-zA-Z0-9]{1,30}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="GenericAccountIdentification1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element name="Id" type="Nexus_Max34Id_CPMI" minOccurs="1" maxOccurs="1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SchmeNm" type="AccountSchemeName1Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AccountSchemeName1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalAccountIdentification1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="ExternalAccountIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="CashAccountType2Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalCashAccountType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="ExternalCashAccountType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="ProxyAccountIdentification1__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Tp" type="ProxyAccountType1Choice__1"/>
+            <xs:element name="Id" type="Nexus_Max2048Id_CPMI" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ProxyAccountType1Choice__1">
+        <xs:annotation><xs:documentation>Reviewed camt.054 profile. Child cardinalities and exclusions follow the message specification workbook; required children are required whenever their containing structure is present.</xs:documentation></xs:annotation><xs:sequence><xs:element name="Cd" type="ExternalProxyAccountType1Code" minOccurs="1" maxOccurs="1"/></xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="ExternalProxyAccountType1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_Max2048Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="2048"/></xs:restriction></xs:simpleType>
+    </xs:schema>

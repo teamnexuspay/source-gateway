@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: source-gateway
+  namespace: source-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: source-gateway
+  template:
+    metadata:
+      labels:
+        app: source-gateway
+    spec:
+      containers:
+        - name: source-gateway
+          image: SOURCE_GATEWAY_IMAGE
+          ports:
+            - name: https
+              containerPort: 8443
+          env:
+            - name: NEXUSPAY_PROFILE
+              value: demo
+            - name: GATEWAY_CONFIG
+              value: /etc/nexuspay/platform.json
+            - name: FXP_CALLBACK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: source-gateway-secrets
+                  key: FXP_CALLBACK_SECRET
+          envFrom:
+            - secretRef:
+                name: source-gateway-secrets
+          volumeMounts:
+            - name: config
+              mountPath: /etc/nexuspay/platform.json
+              subPath: platform.json
+              readOnly: true
+            - name: tls
+              mountPath: /etc/nexuspay/tls
+              readOnly: true
+            - name: fabric
+              mountPath: /etc/nexuspay/fabric
+              readOnly: true
+            - name: identities
+              mountPath: /etc/nexuspay/identities
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: https
+              scheme: HTTPS
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: https
+              scheme: HTTPS
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+      volumes:
+        - name: config
+          configMap:
+            name: source-gateway-config
+        - name: tls
+          secret:
+            secretName: source-gateway-secrets
+            items:
+              - key: tls.crt
+                path: server.crt
+              - key: tls.key
+                path: server.key
+              - key: participants-ca.crt
+                path: participants-ca.crt
+              - key: gateway-client.crt
+                path: gateway-client.crt
+              - key: gateway-client.key
+                path: gateway-client.key
+              - key: participants-server-ca.crt
+                path: participants-server-ca.crt
+        - name: fabric
+          secret:
+            secretName: source-gateway-secrets
+            items:
+              - key: peer-tls-ca.pem
+                path: peer-tls-ca.pem
+        - name: identities
+          secret:
+            secretName: source-gateway-secrets
+            items:
+              - key: nexuspay-cert.pem
+                path: nexuspay/cert.pem
+              - key: nexuspay-key.pem
+                path: nexuspay/key.pem

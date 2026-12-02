@@ -1,0 +1,933 @@
+[
+{
+"file": "000_acmt.023.001.04_inbound_del.xml",
+"msg": "acmt.023.001.04",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "001_acmt.023.001.04_inbound_text.xml",
+"msg": "acmt.023.001.04",
+"dir": "inbound",
+"op": "text",
+"valid": true
+},
+{
+"file": "002_acmt.023.001.04_inbound_del.xml",
+"msg": "acmt.023.001.04",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "003_acmt.023.001.04_inbound_unknown.xml",
+"msg": "acmt.023.001.04",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "004_acmt.023.001.04_inbound_del.xml",
+"msg": "acmt.023.001.04",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "005_acmt.023.001.04_inbound_rename.xml",
+"msg": "acmt.023.001.04",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "006_acmt.023.001.04_outbound_text.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "007_acmt.023.001.04_outbound_unknown.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "008_acmt.023.001.04_outbound_dup.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "009_acmt.023.001.04_outbound_rename.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "010_acmt.023.001.04_outbound_text.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "text",
+"valid": true
+},
+{
+"file": "011_acmt.023.001.04_outbound_dup.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "012_acmt.023.001.04_outbound_del.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "013_acmt.023.001.04_outbound_text.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "014_acmt.023.001.04_outbound_unknown.xml",
+"msg": "acmt.023.001.04",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "015_acmt.024.001.04_inbound_rename.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "rename",
+"valid": true
+},
+{
+"file": "016_acmt.024.001.04_inbound_text.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "017_acmt.024.001.04_inbound_rename.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "018_acmt.024.001.04_inbound_attr.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "019_acmt.024.001.04_inbound_rename.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "020_acmt.024.001.04_inbound_swap.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "021_acmt.024.001.04_inbound_text.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "022_acmt.024.001.04_inbound_unknown.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "023_acmt.024.001.04_inbound_dup.xml",
+"msg": "acmt.024.001.04",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "024_acmt.024.001.04_outbound_attr.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "025_acmt.024.001.04_outbound_text.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "026_acmt.024.001.04_outbound_dup.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "027_acmt.024.001.04_outbound_rename.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "028_acmt.024.001.04_outbound_text.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "029_acmt.024.001.04_outbound_attr.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "030_acmt.024.001.04_outbound_dup.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "031_acmt.024.001.04_outbound_del.xml",
+"msg": "acmt.024.001.04",
+"dir": "outbound",
+"op": "del",
+"valid": true
+},
+{
+"file": "032_admi.002.001.01_inbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "033_admi.002.001.01_inbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "034_admi.002.001.01_inbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "035_admi.002.001.01_inbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "036_admi.002.001.01_inbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "037_admi.002.001.01_inbound_dup.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "038_admi.002.001.01_inbound_swap.xml",
+"msg": "admi.002.001.01",
+"dir": "inbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "039_admi.002.001.01_outbound_attr.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "040_admi.002.001.01_outbound_del.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "041_admi.002.001.01_outbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "042_admi.002.001.01_outbound_rename.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "043_admi.002.001.01_outbound_del.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "044_admi.002.001.01_outbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "045_admi.002.001.01_outbound_dup.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "046_admi.002.001.01_outbound_unknown.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "047_admi.002.001.01_outbound_dup.xml",
+"msg": "admi.002.001.01",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "048_admi.004.001.02_inbound_attr.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "049_admi.004.001.02_inbound_rename.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "050_admi.004.001.02_inbound_del.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "051_admi.004.001.02_inbound_swap.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "052_admi.004.001.02_inbound_dup.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "053_admi.004.001.02_inbound_rename.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "054_admi.004.001.02_inbound_unknown.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "055_admi.004.001.02_inbound_text.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "056_admi.004.001.02_inbound_text.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "text",
+"valid": true
+},
+{
+"file": "057_admi.004.001.02_inbound_dup.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "058_admi.004.001.02_inbound_attr.xml",
+"msg": "admi.004.001.02",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "059_admi.004.001.02_outbound_dup.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "060_admi.004.001.02_outbound_dup.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "061_admi.004.001.02_outbound_text.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "062_admi.004.001.02_outbound_attr.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "063_admi.004.001.02_outbound_swap.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "064_admi.004.001.02_outbound_dup.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "065_admi.004.001.02_outbound_text.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "066_admi.004.001.02_outbound_swap.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "067_admi.004.001.02_outbound_text.xml",
+"msg": "admi.004.001.02",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "068_camt.029.001.13_inbound_text.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "069_camt.029.001.13_inbound_rename.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "070_camt.029.001.13_inbound_unknown.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "071_camt.029.001.13_inbound_del.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "072_camt.029.001.13_inbound_attr.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "073_camt.029.001.13_inbound_attr.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "074_camt.029.001.13_inbound_text.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "075_camt.029.001.13_inbound_attr.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "076_camt.029.001.13_inbound_attr.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "077_camt.029.001.13_inbound_dup.xml",
+"msg": "camt.029.001.13",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "078_camt.054.001.13_outbound_unknown.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "079_camt.054.001.13_outbound_text.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "080_camt.054.001.13_outbound_attr.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "081_camt.054.001.13_outbound_del.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "082_camt.054.001.13_outbound_rename.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "083_camt.054.001.13_outbound_rename.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "084_camt.054.001.13_outbound_del.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "085_camt.054.001.13_outbound_dup.xml",
+"msg": "camt.054.001.13",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "086_camt.056.001.11_outbound_del.xml",
+"msg": "camt.056.001.11",
+"dir": "outbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "087_camt.056.001.11_outbound_rename.xml",
+"msg": "camt.056.001.11",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "088_camt.056.001.11_outbound_rename.xml",
+"msg": "camt.056.001.11",
+"dir": "outbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "089_pacs.002.001.15_inbound_del.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "090_pacs.002.001.15_inbound_swap.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "091_pacs.002.001.15_inbound_rename.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "rename",
+"valid": false
+},
+{
+"file": "092_pacs.002.001.15_inbound_del.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "093_pacs.002.001.15_inbound_dup.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "094_pacs.002.001.15_inbound_del.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "095_pacs.002.001.15_inbound_text.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "096_pacs.002.001.15_inbound_dup.xml",
+"msg": "pacs.002.001.15",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "097_pacs.002.001.15_outbound_attr.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "098_pacs.002.001.15_outbound_rename.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "rename",
+"valid": true
+},
+{
+"file": "099_pacs.002.001.15_outbound_text.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "text",
+"valid": true
+},
+{
+"file": "100_pacs.002.001.15_outbound_attr.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "101_pacs.002.001.15_outbound_unknown.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "102_pacs.002.001.15_outbound_dup.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "103_pacs.002.001.15_outbound_unknown.xml",
+"msg": "pacs.002.001.15",
+"dir": "outbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "104_pacs.008.001.13_inbound_text.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "105_pacs.008.001.13_inbound_swap.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "106_pacs.008.001.13_inbound_text.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "107_pacs.008.001.13_inbound_attr.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "108_pacs.008.001.13_inbound_attr.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "109_pacs.008.001.13_inbound_unknown.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "110_pacs.008.001.13_inbound_text.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "111_pacs.008.001.13_inbound_dup.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "112_pacs.008.001.13_inbound_del.xml",
+"msg": "pacs.008.001.13",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "113_pacs.008.001.13_outbound_attr.xml",
+"msg": "pacs.008.001.13",
+"dir": "outbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "114_pacs.008.001.13_outbound_dup.xml",
+"msg": "pacs.008.001.13",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "115_pacs.008.001.13_outbound_text.xml",
+"msg": "pacs.008.001.13",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "116_pacs.008.001.13_outbound_dup.xml",
+"msg": "pacs.008.001.13",
+"dir": "outbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "117_pacs.008.001.13_outbound_swap.xml",
+"msg": "pacs.008.001.13",
+"dir": "outbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "118_pacs.008.001.13_outbound_swap.xml",
+"msg": "pacs.008.001.13",
+"dir": "outbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "119_pacs.028.001.06_inbound_attr.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "120_pacs.028.001.06_inbound_del.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "121_pacs.028.001.06_inbound_dup.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "122_pacs.028.001.06_inbound_del.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "del",
+"valid": false
+},
+{
+"file": "123_pacs.028.001.06_inbound_dup.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "124_pacs.028.001.06_inbound_dup.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "dup",
+"valid": false
+},
+{
+"file": "125_pacs.028.001.06_inbound_attr.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "attr",
+"valid": false
+},
+{
+"file": "126_pacs.028.001.06_inbound_unknown.xml",
+"msg": "pacs.028.001.06",
+"dir": "inbound",
+"op": "unknown",
+"valid": false
+},
+{
+"file": "127_pacs.028.001.06_outbound_text.xml",
+"msg": "pacs.028.001.06",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "128_pacs.028.001.06_outbound_text.xml",
+"msg": "pacs.028.001.06",
+"dir": "outbound",
+"op": "text",
+"valid": true
+},
+{
+"file": "129_pacs.028.001.06_outbound_text.xml",
+"msg": "pacs.028.001.06",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "130_pacs.028.001.06_outbound_swap.xml",
+"msg": "pacs.028.001.06",
+"dir": "outbound",
+"op": "swap",
+"valid": false
+},
+{
+"file": "131_pacs.028.001.06_outbound_text.xml",
+"msg": "pacs.028.001.06",
+"dir": "outbound",
+"op": "text",
+"valid": false
+},
+{
+"file": "132_pacs.028.001.06_outbound_del.xml",
+"msg": "pacs.028.001.06",
+"dir": "outbound",
+"op": "del",
+"valid": false
+}
+]

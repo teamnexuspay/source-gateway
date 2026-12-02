@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Nexus Usage Guideline (restrictive schema) — admi.002 MessageReject
+
+Restrictive Nexus profile of admi.002.001.01, IPSO -> Nexus: technical rejection, sent by a Source or
+Destination IPS, of a message Nexus delivered to it (e.g. Leg 2 pacs.008, acmt.023 / acmt.024 legs,
+pacs.002 Leg 4 / 5, pacs.028, camt.056, admi.004 broadcast). Single structure.
+
+Approach: ISO base type library retained; tightened copies carry a "__N" suffix and new
+constrained simpleTypes a "Nexus_" prefix; same targetNamespace as the base message. There is no
+admi.002 V&T doc; the CPMI character set is not applied to Ref or RsnDesc (decision 2026-10-19).
+
+Group: Nexus
+Collection: admi.002_Nexus
+Usage Guideline: 2026-10-18-Nexus-Message-Specifications.xlsx
+Base Message: admi.002.001.01
+Variants: Message Reject, IPSO -> Nexus (rejection of a Nexus-sent message)
+Date of publication: 2026-10-19
+
+Rules NOT expressible in XSD (enforced at runtime). XSD failures are rejected at the gateway with
+HTTP 400. A runtime failure after HTTP 202 gets no ISO response (an admi.002 is terminal): Nexus
+discards the message and raises an operational alert (decision 2026-10-19):
+ - RltdRef/Ref must match the MsgId of a message Nexus sent to this IPS (correlation).
+ - The sender must be the IPS to which the referenced message was delivered.
+ - RjctnDtTm in UTC with milliseconds and Z is an IPSO producer obligation, not a Nexus check.
+ - RsnDesc content / format is not validated by Nexus.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<xs:schema xmlns="urn:iso:std:iso:20022:tech:xsd:admi.002.001.01" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:iso:std:iso:20022:tech:xsd:admi.002.001.01">
+    <xs:element name="Document" type="Document"/>
+    <xs:complexType name="Document">
+        <xs:sequence>
+            <xs:element name="admi.002.001.01" type="admi.002.001.01"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Base ISO 20022 leaf simpleTypes (still referenced) ===================== -->
+    <xs:simpleType name="Max350Text">
+        <xs:annotation><xs:documentation>RsnDesc: no CPMI character set (decision 2026-10-19). Content and format are IPSO-defined and not validated by Nexus.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="350"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Max35Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- ===================== Nexus constrained simpleTypes ===================== -->
+    <xs:simpleType name="Nexus_InboundRejectingPartyReason">
+        <xs:annotation><xs:documentation>Closed code set for an IPSO-sent admi.002 (2026-10-18 IPSO to Nexus spec; decision 2026-10-19): FF01 InvalidFileFormat, FF02 SyntaxError, AG09 PaymentNotReceived, DS28 ProcessingError. Differs from the outbound Nexus_RejectingPartyReason (FF01 not used by Nexus), so it has its own name (TYPES-01).</xs:documentation></xs:annotation>
+        <xs:restriction base="Max35Text">
+            <xs:enumeration value="FF01"/>
+            <xs:enumeration value="FF02"/>
+            <xs:enumeration value="AG09"/>
+            <xs:enumeration value="DS28"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDateTime">
+        <xs:annotation><xs:documentation>ISODateTime constrained to UTC: trailing Z or no timezone offset only; numeric offsets rejected; fractional seconds optional (1-3 digits; TS-01). Values without Z represent UTC under the Nexus contract. RjctnDtTm: milliseconds with Z is an IPSO producer obligation, not a Nexus check. Rejection: HTTP 400 (gateway schema validation).</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- ===================== Nexus message structure ===================== -->
+    <xs:complexType name="MessageReference">
+        <xs:annotation><xs:documentation>Ref = MsgId of the Nexus-sent message being rejected (base Max35Text kept, decision 2026-10-19). Runtime: Ref must match a message Nexus delivered to the sending IPS; otherwise discard and operational alert, no ISO response.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="Ref" type="Max35Text"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- Reason: RjctnDtTm mandatory (base [0..1]) and UTC; RjctgPtyRsn closed to FF01 / FF02 / AG09 / DS28;
+         ErrLctn and AddtlData Not used (spec rows 8 and 10 N); RsnDesc optional. -->
+    <xs:complexType name="RejectionReason2__2">
+        <xs:sequence>
+            <xs:element name="RjctgPtyRsn" type="Nexus_InboundRejectingPartyReason"/>
+            <xs:element name="RjctnDtTm" type="Nexus_UTCDateTime"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="RsnDesc" type="Max350Text"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="admi.002.001.01">
+        <xs:sequence>
+            <xs:element name="RltdRef" type="MessageReference"/>
+            <xs:element name="Rsn" type="RejectionReason2__2"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

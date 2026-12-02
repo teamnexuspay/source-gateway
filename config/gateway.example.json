@@ -1,0 +1,59 @@
+{
+  "listen": ":8443",
+  "tls": {
+    "cert": "/etc/nexuspay/tls/server.crt",
+    "key": "/etc/nexuspay/tls/server.key",
+    "clientCa": "/etc/nexuspay/tls/participants-ca.crt"
+  },
+  "fabric": {
+    "peer": "lp0.nexuspay.example:7051",
+    "peerTlsCa": "/etc/nexuspay/fabric/nexuspay-tlsca.pem",
+    "hostOverride": "lp0.nexuspay.example",
+    "channel": "nexuspay",
+    "chaincode": "nexuspay",
+    "eventsMsp": "NexusPayMSP"
+  },
+  "hub": {
+    "msp": "NexusPayMSP",
+    "certPath": "/etc/nexuspay/identities/nexuspay/cert.pem",
+    "keyPath": "/etc/nexuspay/identities/nexuspay/key.pem"
+  },
+  "orgs": [
+    {
+      "msp": "SourceIPSMSP",
+      "roles": ["source", "destination"],
+      "clientCertSha256": ["<sha-256 of the Source IPS operator's client certificate>"],
+      "certPath": "/etc/nexuspay/identities/sourceips/cert.pem",
+      "keyPath": "/etc/nexuspay/identities/sourceips/key.pem",
+      "endpoint": "https://api.source-ips.example"
+    },
+    {
+      "msp": "DestinationIPSMSP",
+      "roles": ["source", "destination"],
+      "clientCertSha256": ["<sha-256 of the Destination IPS operator's client certificate>"],
+      "certPath": "/etc/nexuspay/identities/destinationips/cert.pem",
+      "keyPath": "/etc/nexuspay/identities/destinationips/key.pem",
+      "endpoint": "https://api.destination-ips.example"
+    },
+    {
+      "msp": "FXPMSP",
+      "roles": ["fxp"],
+      "clientCertSha256": ["<sha-256 of the FXP's client certificate>"],
+      "certPath": "/etc/nexuspay/identities/fxp/cert.pem",
+      "keyPath": "/etc/nexuspay/identities/fxp/key.pem",
+      "endpoint": "https://api.fxp.example",
+      "callbackKeyId": "nexus-fxp-2026-11",
+      "callbackSecretEnv": "FXP_CALLBACK_SECRET"
+    }
+  ],
+  "delivery": {
+    "cert": "/etc/nexuspay/tls/gateway-client.crt",
+    "key": "/etc/nexuspay/tls/gateway-client.key",
+    "ca": "/etc/nexuspay/tls/participants-server-ca.crt",
+    "timeout": "10s",
+    "attempts": 4
+  },
+  "checkpointDir": "/var/lib/nexuspay/checkpoints",
+  "reports": {"baseUrl": "https://gateway.nexuspay.example:8443", "secretEnv": "REPORT_LINK_SECRET"},
+  "timerInterval": "1s"
+}

@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Nexus Usage Guideline (restrictive schema) — pacs.002 FIToFIPaymentStatusReport
+
+Restrictive Nexus profile of pacs.002.001.15, Nexus -> IPSO: Leg 4, Leg 5 and Nexus-generated
+negative status reports. Single structure.
+
+Approach: ISO base type library retained; tightened copies carry a "__N" suffix and new
+constrained simpleTypes a "Nexus_" prefix; same targetNamespace as the base message.
+Code-vs-Proprietary (Cd only) and CPMI character-set rules apply to every applicable field.
+A field is permitted only if the outbound specification allows it and Nexus can produce it.
+
+Group: Nexus
+Collection: pacs.002_Nexus
+Usage Guideline: 2026-10-04-Nexus-Message-Specifications.xlsx
+Base Message: pacs.002.001.15
+Variants: FI to FI Payment Status Report, Nexus -> IPSO (Leg 4, Leg 5, Nexus-generated negatives)
+Date of publication: 2026-10-12
+
+Nexus generator obligations (not expressible in XSD; noted inline as xs:annotation):
+ - MsgId new per leg, unique, dated today (UTC), Nexus sender identifier; reused on retries.
+ - CreDtTm in UTC.
+ - InstgAgt / InstdAgt: Leg 4 = Source Gateway / Source PSP; Leg 5 = Nexus Gateway / Destination PSP.
+ - TxSts: Leg 3 ACWP sent as ACCC; PDNG not forwarded.
+ - StsRsnInf mandatory when RJCT, optional when PDNG, otherwise absent; Rsn mandatory when RJCT;
+   FctvIntrBkSttlmDt present for ACCC, absent for RJCT.
+ - Original references re-correlated to the original pacs.008.
+ - Exactly one of BICFI / ClrSysMmbId / LEI on every agent.
+ - ISO External Code Set membership.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<xs:schema xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.15" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.15">
+    <xs:element name="Document" type="Document"/>
+    <!-- ===================== Base ISO 20022 leaf simpleTypes ===================== -->
+    <xs:simpleType name="AnyBICDec2014Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="BICFIDec2014Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{4,4}[A-Z]{2,2}[A-Z0-9]{2,2}([A-Z0-9]{3,3}){0,1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CountryCode">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalClearingSystemIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalOrganisationIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalPaymentTransactionStatus1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalPersonIdentification1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ExternalStatusReason1Code">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="4"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ISODate">
+        <xs:restriction base="xs:date"/>
+    </xs:simpleType>
+    <xs:simpleType name="LEIIdentifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z0-9]{18,18}[0-9]{2,2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Max35Text">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="35"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="NamePrefix2Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="DOCT"/>
+            <xs:enumeration value="MADM"/>
+            <xs:enumeration value="MISS"/>
+            <xs:enumeration value="MIST"/>
+            <xs:enumeration value="MIKS"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PhoneNumber">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+[0-9]{1,3}-[0-9()+\-]{1,30}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="PreferredContactMethod2Code">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="MAIL"/>
+            <xs:enumeration value="FAXX"/>
+            <xs:enumeration value="LETT"/>
+            <xs:enumeration value="CELL"/>
+            <xs:enumeration value="ONLI"/>
+            <xs:enumeration value="PHON"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="UUIDv4Identifier">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <!-- Base complex types still referenced -->
+    <xs:complexType name="Document">
+        <xs:sequence>
+            <xs:element name="FIToFIPmtStsRpt" type="FIToFIPaymentStatusReportV15"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus constrained simpleTypes ===================== -->
+    <xs:simpleType name="Nexus_Pacs002MessageIdentification">
+        <xs:annotation><xs:documentation>Nexus Message ID positional format (35 chars): YYYYMMDD + N + X + PS02 (pacs.002) + usage purpose 1 + sequence(8) + sender id(11) + X (same pattern as the inbound profile). Nexus generator obligation: new MsgId per leg, dated today in UTC, Nexus sender identifier in positions 24-34, reused on retries (M1 Tables 15 / 16 #1).</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="35"/>
+            <xs:pattern value="[0-9]{8}NXPS021[A-Z0-9]{8}[A-Z0-9]{11}X"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDateTime">
+        <xs:annotation><xs:documentation>ISODateTime constrained to UTC: trailing Z or no timezone offset only; numeric offsets rejected; fractional seconds optional (1-3 digits; TS-01). Values without Z represent UTC under the Nexus contract.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:dateTime">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,3})?Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_UTCDate">
+        <xs:annotation><xs:documentation>ISODate in UTC: YYYY-MM-DD with an optional Z; numeric timezone offsets rejected.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:date">
+            <xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}Z?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_OutboundTransactionStatus">
+        <xs:annotation><xs:documentation>Outbound transaction status values ACCC, BLCK, RJCT, PDNG (spec row 20 / Excel 25; decision 2026-10-13). ACWP is not sent: Nexus maps a Leg 3 ACWP to ACCC (M1 Tables 15 / 16 #5). PDNG (NORM only) is permitted by the schema although M1 step 11 does not forward it on Leg 4 / Leg 5 (gap).</xs:documentation></xs:annotation>
+        <xs:restriction base="ExternalPaymentTransactionStatus1Code">
+            <xs:enumeration value="ACCC"/>
+            <xs:enumeration value="BLCK"/>
+            <xs:enumeration value="RJCT"/>
+            <xs:enumeration value="PDNG"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_OriginalMessageNameIdentification">
+        <xs:annotation><xs:documentation>Fixed value pacs.008.001.13 (as the inbound profile; outbound spec row 14 / Excel 19 'PACS.008.xxx.xx'; M1 Table 16 note). Set by Nexus when re-correlating to the original pacs.008.</xs:documentation></xs:annotation>
+        <xs:restriction base="Max35Text">
+            <xs:enumeration value="pacs.008.001.13"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CPMILatinText">
+        <xs:annotation><xs:documentation>CPMI Latin character set (Type B, Rule 1): A-Z a-z 0-9 space and / - ? : ( ) . , ' + ! # &amp; % * = ^ _ ` { | } ~ " ; @ [ \ ] $ &gt; &lt;.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 /?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_CPMILatinId">
+        <xs:annotation><xs:documentation>CPMI Latin character set (Type A, Rules 1+2+3): same set as Type B but '/' may not start or end the value and '//' is not allowed.</xs:documentation></xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9 ?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+(/[A-Za-z0-9 ?:().,'+!#&amp;%*=^_`{|}~&quot;;@$&lt;&gt;\[\]\\-]+)*"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Nexus_Max4Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="4"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max16Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="16"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max35Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="35"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max70Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="70"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max105Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="105"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max140Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="140"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max256Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="256"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max2048Text_CPMI"><xs:restriction base="Nexus_CPMILatinText"><xs:minLength value="1"/><xs:maxLength value="2048"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max35Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="35"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max128Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="128"/></xs:restriction></xs:simpleType>
+    <xs:simpleType name="Nexus_Max256Id_CPMI"><xs:restriction base="Nexus_CPMILatinId"><xs:minLength value="1"/><xs:maxLength value="256"/></xs:restriction></xs:simpleType>
+    <!-- ===================== Nexus Cd-only scheme choices (V&T §3; every External-code choice, decision 2026-10-09) ===================== -->
+    <xs:complexType name="StatusReason6Choice__1">
+        <xs:annotation><xs:documentation>Status reason: Cd only (Prtry Not used). Passed through from Leg 3, or set by Nexus on a Nexus-generated negative; ExternalStatusReason1Code membership = generator obligation.</xs:documentation></xs:annotation>
+        <xs:sequence><xs:element name="Cd" type="ExternalStatusReason1Code"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ClearingSystemIdentification2Choice__1">
+        <xs:annotation><xs:documentation>Agent clearing system: Cd only. ExternalClearingSystemIdentification1Code membership = generator obligation.</xs:documentation></xs:annotation>
+        <xs:sequence><xs:element name="Cd" type="ExternalClearingSystemIdentification1Code"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="OrganisationIdentificationSchemeName1Choice__1">
+        <xs:sequence><xs:element name="Cd" type="ExternalOrganisationIdentification1Code"/></xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PersonIdentificationSchemeName1Choice__1">
+        <xs:sequence><xs:element name="Cd" type="ExternalPersonIdentification1Code"/></xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus generic id blocks (Type A id, Cd-only scheme, Type B issuer) ===================== -->
+    <xs:complexType name="GenericOrganisationIdentification3__1">
+        <xs:sequence>
+            <xs:element name="Id" type="Nexus_Max256Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SchmeNm" type="OrganisationIdentificationSchemeName1Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GenericPersonIdentification2__1">
+        <xs:sequence>
+            <xs:element name="Id" type="Nexus_Max256Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SchmeNm" type="PersonIdentificationSchemeName1Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Issr" type="Nexus_Max35Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateAndPlaceOfBirth1__1">
+        <xs:sequence>
+            <xs:element name="BirthDt" type="ISODate"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PrvcOfBirth" type="Nexus_Max35Text_CPMI"/>
+            <xs:element name="CityOfBirth" type="Nexus_Max35Text_CPMI"/>
+            <xs:element name="CtryOfBirth" type="CountryCode"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus postal addresses (CPMI charset) ===================== -->
+    <!-- Originator and agent addresses: AdrTp Not used (spec row 25 / Excel 30 N; agent PstlAdr rows 88 / 101 '[see 29]' import the Originator address rows); AdrLine capped at 3 (spec Restr [0..3]). -->
+    <xs:complexType name="PostalAddress27__5">
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="CareOf" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dept" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="SubDept" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="StrtNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="BldgNb" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="BldgNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Flr" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="UnitNb" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstBx" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Room" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstCd" type="Nexus_Max16Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TwnNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="TwnLctnNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="DstrctNm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtrySubDvsn" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Ctry" type="CountryCode"/>
+            <xs:element maxOccurs="3" minOccurs="0" name="AdrLine" type="Nexus_Max70Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus contact ===================== -->
+    <xs:complexType name="OtherContact1__1">
+        <xs:annotation><xs:documentation>Contact Othr: ChanlTp Type B; Id Type A (cross-message decision 2026-10-09).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="ChanlTp" type="Nexus_Max4Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Id" type="Nexus_Max128Id_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Contact13__1">
+        <xs:annotation><xs:documentation>Originator contact details: passed through from Leg 3 (spec row 64 / Excel 69 STATUS O; inbound profile permits them); CPMI charset on all text.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="NmPrfx" type="NamePrefix2Code"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PhneNb" type="PhoneNumber"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="MobNb" type="PhoneNumber"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="FaxNb" type="PhoneNumber"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="URLAdr" type="Nexus_Max2048Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="EmailAdr" type="Nexus_Max256Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="EmailPurp" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="JobTitl" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Rspnsblty" type="Nexus_Max35Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Dept" type="Nexus_Max70Text_CPMI"/>
+            <xs:element maxOccurs="unbounded" minOccurs="0" name="Othr" type="OtherContact1__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PrefrdMtd" type="PreferredContactMethod2Code"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus party identity (Originator) ===================== -->
+    <xs:complexType name="OrganisationIdentification39__1">
+        <xs:annotation><xs:documentation>Originator OrgId: Othr capped at 2 (spec Restr [0..2]).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="AnyBIC" type="AnyBICDec2014Identifier"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="LEI" type="LEIIdentifier"/>
+            <xs:element maxOccurs="2" minOccurs="0" name="Othr" type="GenericOrganisationIdentification3__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PersonIdentification18__1">
+        <xs:annotation><xs:documentation>Originator PrvtId: Othr capped at 2 (spec Restr [0..2]).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="DtAndPlcOfBirth" type="DateAndPlaceOfBirth1__1"/>
+            <xs:element maxOccurs="2" minOccurs="0" name="Othr" type="GenericPersonIdentification2__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="Party52Choice__1">
+        <xs:choice>
+            <xs:element name="OrgId" type="OrganisationIdentification39__1"/>
+            <xs:element name="PrvtId" type="PersonIdentification18__1"/>
+        </xs:choice>
+    </xs:complexType>
+    <xs:complexType name="PartyIdentification272__9">
+        <xs:annotation><xs:documentation>Originator of the status reason (passed through from Leg 3).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstlAdr" type="PostalAddress27__5"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Id" type="Party52Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtryOfRes" type="CountryCode"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="CtctDtls" type="Contact13__1"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus agents ===================== -->
+    <xs:complexType name="ClearingSystemMemberIdentification2__2">
+        <xs:annotation><xs:documentation>ClrSysId mandatory when ClrSysMmbId is present (spec Restr [1..1], as the inbound profile).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="ClrSysId" type="ClearingSystemIdentification2Choice__1"/>
+            <xs:element name="MmbId" type="Nexus_Max35Id_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="FinancialInstitutionIdentification23__6">
+        <xs:annotation><xs:documentation>Exactly one of BICFI, ClrSysMmbId or LEI (Messages 5.3.11, as the inbound profile; generator obligation for the agents Nexus sets). Nm and PstlAdr permitted (spec STATUS C; decision 2026-10-13). Othr Not used.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:choice>
+                <xs:element name="BICFI" type="BICFIDec2014Identifier"/>
+                <xs:element name="ClrSysMmbId" type="ClearingSystemMemberIdentification2__2"/>
+                <xs:element name="LEI" type="LEIIdentifier"/>
+            </xs:choice>
+            <xs:element maxOccurs="1" minOccurs="0" name="Nm" type="Nexus_Max140Text_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="PstlAdr" type="PostalAddress27__5"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BranchAndFinancialInstitutionIdentification8__12">
+        <xs:annotation><xs:documentation>Instructing Agent, set by Nexus: Leg 4 = Source Gateway (M1 Table 15 #3), Leg 5 = Nexus Gateway (Table 16 #3); the spec usage says D-PSP / D-SAP (gap). Mandatory. BrnchId Not used (spec row 90 / Excel 95).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="FinInstnId" type="FinancialInstitutionIdentification23__6"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="BranchAndFinancialInstitutionIdentification8__14">
+        <xs:annotation><xs:documentation>Instructed Agent, set by Nexus: Leg 4 = Source PSP (M1 Table 15 #4), Leg 5 = Destination PSP (Table 16 #4). Mandatory. BrnchId Not used.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="FinInstnId" type="FinancialInstitutionIdentification23__6"/>
+        </xs:sequence>
+    </xs:complexType>
+    <!-- ===================== Nexus message structure ===================== -->
+    <xs:complexType name="OriginalGroupInformation29__1">
+        <xs:annotation><xs:documentation>Mandatory in Nexus (spec row 12 / Excel 17 'enriched by Nexus if not provided by IPSO'). Generator obligation: OrgnlMsgId = MsgId of the original pacs.008; OrgnlCreDtTm = its CreDtTm (M1 Table 16 note).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="OrgnlMsgId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="OrgnlMsgNmId" type="Nexus_OriginalMessageNameIdentification"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="OrgnlCreDtTm" type="Nexus_UTCDateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="StatusReasonInformation14__1">
+        <xs:annotation><xs:documentation>Status reason (at most 1, spec Restr [0..1]). Generator obligation: mandatory when TxSts = RJCT, optional when PDNG, absent for any other status; Rsn mandatory when TxSts = RJCT. AddtlInf capped at 2.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="0" name="Orgtr" type="PartyIdentification272__9"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="Rsn" type="StatusReason6Choice__1"/>
+            <xs:element maxOccurs="2" minOccurs="0" name="AddtlInf" type="Nexus_Max105Text_CPMI"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="DateAndDateTime2Choice__1">
+        <xs:annotation><xs:documentation>Effective interbank settlement date: Dt only, UTC date without offset. DtTm removed: STATUS C outbound but Not used inbound (inbound row 74) and no transformation sets it (derivation rule). Generator obligation: present for ACCC, absent for RJCT (spec row 72 usage).</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="Dt" type="Nexus_UTCDate"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="PaymentTransaction164__2">
+        <xs:annotation><xs:documentation>Transaction identifiers re-correlated to the original pacs.008 (M1 Table 16 note; generator obligation). Not used: StsId, ChrgsInf, AccptncDtTm, PrcgDt, AcctSvcrRef, CdtSttlmKey, OrgnlTxRef, SplmtryData.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="OrgnlGrpInf" type="OriginalGroupInformation29__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="OrgnlInstrId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="OrgnlEndToEndId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="OrgnlTxId" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="OrgnlUETR" type="UUIDv4Identifier"/>
+            <xs:element name="TxSts" type="Nexus_OutboundTransactionStatus"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="StsRsnInf" type="StatusReasonInformation14__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="FctvIntrBkSttlmDt" type="DateAndDateTime2Choice__1"/>
+            <xs:element maxOccurs="1" minOccurs="0" name="ClrSysRef" type="Nexus_Max35Id_CPMI"/>
+            <xs:element name="InstgAgt" type="BranchAndFinancialInstitutionIdentification8__12"/>
+            <xs:element name="InstdAgt" type="BranchAndFinancialInstitutionIdentification8__14"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="GroupHeader120__1">
+        <xs:annotation><xs:documentation>MsgId and CreDtTm newly set by Nexus per leg (M1 Tables 15 / 16 #1-2). InstgAgt, InstdAgt and OrgnlBizQry Not used at group level.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="MsgId" type="Nexus_Pacs002MessageIdentification"/>
+            <xs:element name="CreDtTm" type="Nexus_UTCDateTime"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="FIToFIPaymentStatusReportV15">
+        <xs:annotation><xs:documentation>Exactly one TxInfAndSts (one status per pacs.002 in Nexus). OrgnlGrpInfAndSts and message-level SplmtryData Not used.</xs:documentation></xs:annotation>
+        <xs:sequence>
+            <xs:element name="GrpHdr" type="GroupHeader120__1"/>
+            <xs:element name="TxInfAndSts" type="PaymentTransaction164__2"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

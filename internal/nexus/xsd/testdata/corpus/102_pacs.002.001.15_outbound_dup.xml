@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.002.001.15">
+  <FIToFIPmtStsRpt>
+    <GrpHdr>
+      <MsgId>20261128NXPS02100000001NXGWSGSGXXXX</MsgId>
+      <CreDtTm>2026-11-28T09:30:00.123Z</CreDtTm>
+    </GrpHdr>
+    <TxInfAndSts>
+      <OrgnlGrpInf>
+        <OrgnlMsgId>20261128NXPS08100000001SIPSDEFFXXXX</OrgnlMsgId>
+        <OrgnlMsgNmId>pacs.008.001.13</OrgnlMsgNmId>
+      </OrgnlGrpInf>
+      <OrgnlEndToEndId>E2E-20261128-0001</OrgnlEndToEndId>
+      <OrgnlUETR>3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c</OrgnlUETR>
+      <TxSts>ACCC</TxSts>
+      <TxSts>ACCC</TxSts>
+      <FctvIntrBkSttlmDt>
+        <Dt>2026-11-28</Dt>
+      </FctvIntrBkSttlmDt>
+      <InstgAgt>
+        <FinInstnId>
+          <BICFI>NXGWSGSGXXX</BICFI>
+        </FinInstnId>
+      </InstgAgt>
+      <InstdAgt>
+        <FinInstnId>
+          <BICFI>SRCPDEFFXXX</BICFI>
+        </FinInstnId>
+      </InstdAgt>
+    </TxInfAndSts>
+  </FIToFIPmtStsRpt>
+</Document>

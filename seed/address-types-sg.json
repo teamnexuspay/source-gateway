@@ -1,0 +1,33 @@
+{
+  "countryCode": "SG",
+  "addressTypes": [
+    {
+      "addressTypeId": "SGMBNO", "addressTypeCode": "MBNO", "countries": ["SG"], "proxyDirectoryId": "PAYNOW", "displayOrder": 1,
+      "inputs": [
+        {"addressInputId": "SGMBNO-1",
+         "label": {"code": "MBNO", "title": {"en": "Mobile phone number, including the country code"}},
+         "attributes": {"name": "accountOrProxyId", "type": "tel", "pattern": "^\\+(?:[0-9] ?){6,14}[0-9]$", "placeholder": "+6581234567", "required": true},
+         "iso20022XPath": {"acmt023": "/Document/IdVrfctnReq/Vrfctn/PtyAndAcctId/Acct/Prxy/Id"}},
+        {"addressInputId": "SGMBNO-2",
+         "attributes": {"name": "addressTypeCode", "type": "hidden", "value": "MBNO", "required": true},
+         "iso20022XPath": {"acmt023": "/Document/IdVrfctnReq/Vrfctn/PtyAndAcctId/Acct/Prxy/Tp/Cd"}}
+      ]
+    },
+    {
+      "addressTypeId": "SGACCT", "addressTypeCode": "ACCT", "countries": ["SG"], "clearingSystemId": "FST", "displayOrder": 2,
+      "inputs": [
+        {"addressInputId": "SGACCT-1",
+         "label": {"code": "ACCT", "title": {"en": "Account number"}},
+         "attributes": {"name": "accountOrProxyId", "type": "text", "pattern": "^[0-9]{9,10}$", "placeholder": "1234567890", "required": true},
+         "iso20022XPath": {"acmt023": "/Document/IdVrfctnReq/Vrfctn/PtyAndAcctId/Acct/Id/Othr/Id", "pacs008": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAcct/Id/Othr/Id"}},
+        {"addressInputId": "SGACCT-2",
+         "label": {"code": "BICFI", "title": {"en": "Bank"}},
+         "attributes": {"name": "finInstId", "type": "text", "pattern": "^[A-Z0-9]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$", "required": true},
+         "iso20022XPath": {"acmt023": "/Document/IdVrfctnReq/Vrfctn/PtyAndAcctId/Agt/FinInstnId/BICFI", "pacs008": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI"}},
+        {"addressInputId": "SGACCT-3",
+         "attributes": {"name": "addressTypeCode", "type": "hidden", "value": "ACCT", "required": true},
+         "iso20022XPath": {}}
+      ]
+    }
+  ]
+}

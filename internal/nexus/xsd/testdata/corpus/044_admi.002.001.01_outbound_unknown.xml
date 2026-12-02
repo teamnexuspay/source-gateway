@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:admi.002.001.01">
+  <admi.002.001.01>
+    <RltdRef>
+      <Ref>20261128NXPS02100000001DIPSSGSGXXXX</Ref>
+    </RltdRef>
+    <Foo/><Rsn>
+      <RjctgPtyRsn>AG09</RjctgPtyRsn>
+      <RjctnDtTm>2026-11-28T09:30:00.123Z</RjctnDtTm>
+      <RsnDesc>Correlation: /Document/FIToFIPmtStsRpt/TxInfAndSts/OrgnlUETR - no outstanding pacs.008</RsnDesc>
+    </Rsn>
+  </admi.002.001.01>
+</Document>
