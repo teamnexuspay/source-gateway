@@ -1,0 +1,35 @@
+{
+  "countryCode": "SG",
+  "name": "Singapore",
+  "currencies": [
+    "SGD"
+  ],
+  "ipsMsp": "DestinationIPSMSP",
+  "ipsAgent": {
+    "bic": "DIPSSGSGXXX"
+  },
+  "clearingSystem": "FST",
+  "gatewayId": "NXGWSGSGXXX",
+  "maxAmount": {
+    "SGD": "200000"
+  },
+  "highPriority": true,
+  "highPriorityTimeoutSeconds": 60,
+  "normalPriorityTimeoutSeconds": 60,
+  "destinationFees": {
+    "SGD": {
+      "countryCode": "SG",
+      "currency": "SGD",
+      "nominalFee": "0.67"
+    }
+  },
+  "proxyTypes": [
+    "MBNO",
+    "NIDN",
+    "CINC",
+    "SHID"
+  ],
+  "proxyDirectoryAgent": {
+    "bic": "DIPSSGSGXXX"
+  }
+}

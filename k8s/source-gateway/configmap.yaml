@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: source-gateway-config
+  namespace: source-gateway
+data:
+  platform.json: |
+    {
+      "listen": ":8443",
+      "tls": {
+        "cert": "/etc/nexuspay/tls/server.crt",
+        "key": "/etc/nexuspay/tls/server.key",
+        "clientCa": "/etc/nexuspay/tls/participants-ca.crt"
+      },
+      "fabric": {
+        "peer": "lp0.nexuspay.example:7051",
+        "peerTlsCa": "/etc/nexuspay/fabric/peer-tls-ca.pem",
+        "hostOverride": "lp0.nexuspay.example",
+        "channel": "nexuspay",
+        "chaincode": "nexuspay",
+        "eventsMsp": "NexusPayMSP",
+        "identityMsps": ["NexusPayMSP"]
+      },
+      "hub": {
+        "msp": "NexusPayMSP",
+        "certPath": "/etc/nexuspay/identities/nexuspay/cert.pem",
+        "keyPath": "/etc/nexuspay/identities/nexuspay/key.pem"
+      },
+      "orgs": [
+        {
+          "msp": "SourceIPSMSP",
+          "roles": ["source", "destination"],
+          "clientCertSha256": [],
+          "endpoint": "http://source-ips-operator-backend.source-ips-operator:8082"
+        },
+        {
+          "msp": "DestinationIPSMSP",
+          "roles": ["source", "destination"],
+          "clientCertSha256": [],
+          "endpoint": "http://destination-ips-operator-backend.destination-ips-operator:8085"
+        },
+        {
+          "msp": "FXPMSP",
+          "roles": ["fxp"],
+          "clientCertSha256": [],
+          "endpoint": "http://fxp-backend.fxp:8080"
+        }
+      ],
+      "delivery": {
+        "cert": "/etc/nexuspay/tls/gateway-client.crt",
+        "key": "/etc/nexuspay/tls/gateway-client.key",
+        "ca": "/etc/nexuspay/tls/participants-server-ca.crt",
+        "timeout": "10s",
+        "attempts": 4
+      },
+      "checkpointDir": "/var/lib/nexuspay/checkpoints",
+      "timerOwner": "platform",
+      "reports": {
+        "baseUrl": "https://source-gateway:8443",
+        "secretEnv": "REPORT_LINK_SECRET"
+      },
+      "timerInterval": "1s"
+    }

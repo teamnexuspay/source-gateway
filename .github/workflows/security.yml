@@ -88,22 +88,22 @@ jobs:
         with:
           go-version: '1.26.11'
           cache: true
-      - run: mkdir -p build && CGO_ENABLED=0 go build -trimpath -o build/nexuspay-platform ./cmd/platform-ops
+      - run: mkdir -p build && CGO_ENABLED=0 go build -trimpath -o build/source-gateway ./cmd/source-gateway
       - name: Start smoke listener
         env:
           NEXUSPAY_PROFILE: mock
           REPORT_LINK_SECRET: ci-zap-secret-not-for-production
         run: |
-          ./build/nexuspay-platform -config config/gateway-platform.example.json -plain-http > /tmp/platform-zap.log 2>&1 &
+          ./build/source-gateway -config config/gateway-ci.json -plain-http > /tmp/platform-zap.log 2>&1 &
           echo $! > /tmp/platform-zap.pid
           for attempt in $(seq 1 30); do
-            curl --fail --silent http://127.0.0.1:8445/readyz && exit 0
+            curl --fail --silent http://127.0.0.1:8443/readyz && exit 0
             sleep 1
           done
           exit 1
       - uses: zaproxy/action-baseline@v0.14.0
         with:
-          target: 'http://127.0.0.1:8445/healthz'
+          target: 'http://127.0.0.1:8443/healthz'
           fail_action: true
           allow_issue_writing: false
           cmd_options: '-j -m 2 -I'
