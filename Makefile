@@ -2,7 +2,7 @@
 
 build:
 	mkdir -p build
-	go build -trimpath -o build/nexuspay-platform ./cmd/platform-ops
+	go build -trimpath -o build/source-gateway ./cmd/source-gateway
 
 test:
 	go test ./...
