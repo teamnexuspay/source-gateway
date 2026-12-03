@@ -1,7 +1,7 @@
 # A NexusPay gateway. GATEWAY selects the binary:
 #   gateway (both modules, default) | source-gateway | destination-gateway | nexusctl
 #   docker build -f gateway.Dockerfile --build-arg GATEWAY=source-gateway -t nexuspay/source-gateway .
-FROM golang:1.24 AS build
+FROM golang:1.25 AS build
 ARG GATEWAY=gateway
 WORKDIR /src
 COPY . .
